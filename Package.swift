@@ -1,35 +1,40 @@
-// swift-tools-version: 5.7
+// swift-tools-version: 6.2
+
+//===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===//
+//
+//  Package.swift
+//  testing-framework
+//
+//  Created by Fang Ling on 2026/12/6.
+//
+//  This source file is part of the TestingFramework open source project
+//
+//  Copyright (c) 2026 Fang Ling <fangling@fangl.ing>
+//  Licensed under Apache License v2.0
+//
+//  See LICENSE for license information
+//
+//  SPDX-License-Identifier: Apache-2.0
+//
+//===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===//
 
 import PackageDescription
 
 let package = Package(
-  name: "pxm",
-  platforms: [.macOS(.v13)],
+  name: "testing-framework",
+  products: [
+    .library(name: "TestingFramework", targets: ["TestingFramework"])
+  ],
   dependencies: [
-    .package(url: "https://github.com/fang-ling/image-codec", from: "0.0.21"),
-    .package(
-      url: "https://github.com/fang-ling/image-transformation",
-      from: "0.0.7"
-    ),
-    .package(url: "https://github.com/fang-ling/collections", from: "0.0.8"),
-    .package(
-      url: "https://github.com/apple/swift-argument-parser",
-      from: "1.2.2"
-    )
+    .package(path: "../c-framework")
   ],
   targets: [
-    .executableTarget(
-      name: "pxm",
+    .target(
+      name: "TestingFramework",
       dependencies: [
-        .product(name: "ImageCodec", package: "image-codec"),
-        .product(name: "ImageTransformation", package: "image-transformation"),
-        .product(name: "Collections", package: "collections"),
-        .product(name: "ArgumentParser", package: "swift-argument-parser")
-      ]
-    ),
-    .testTarget(
-      name: "pxmTests",
-      dependencies: ["pxm"]
-    ),
+        .product(name: "CFramework", package: "c-framework")
+      ],
+      publicHeadersPath: "Includes"
+    )
   ]
 )
