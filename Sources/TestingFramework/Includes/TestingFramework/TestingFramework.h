@@ -19,6 +19,7 @@
 #ifndef TESTING_FRAMEWORK_H
 #define TESTING_FRAMEWORK_H
 
+#import <TestingFramework/TestingAssertion.h>
 #import <TestingFramework/TestingTestCase.h>
 
 #endif
