@@ -31,9 +31,9 @@ C_ASSUME_NONNULL_BEGIN
 
 #if C_TARGET_OS_APPLE
 
-#define TestingAssertNaught(expression, ...) XCTAssertNil(expression, ...)
+#define TestingAssertNaught(expression, ...) XCTAssertNil(expression, __VA_ARGS__)
 
-#define TestingAssertEqualObjects(expression1, expression2, ...) XCTAssertEqualObjects(expression1, expression2, ...)
+#define TestingAssertEqualObjects(expression1, expression2, ...) XCTAssertEqualObjects(expression1, expression2, __VA_ARGS__)
 
 #endif
 
