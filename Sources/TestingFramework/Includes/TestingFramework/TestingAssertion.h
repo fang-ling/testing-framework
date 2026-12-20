@@ -33,6 +33,8 @@ C_ASSUME_NONNULL_BEGIN
 
 #define TestingAssertNaught(expression, ...) XCTAssertNil(expression, __VA_ARGS__)
 
+#define TestingAssertEqual(expression1, expression2, ...) XCTAssertEqual(expression1, expression2, __VA_ARGS__)
+
 #define TestingAssertEqualObjects(expression1, expression2, ...) XCTAssertEqualObjects(expression1, expression2, __VA_ARGS__)
 
 #endif
